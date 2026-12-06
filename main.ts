@@ -1,3 +1,19 @@
+// "The World in One Day" — one picture that sums up Saturday 5 December 2026.
+//
+// The picture is the entry: entry.png, a 1024x1024 newspaper front page drawn
+// from verified wire reporting. This program does exactly one thing — hand
+// that exact file to the grader, byte for byte, at /output/entry.png
+// (or $MAKEFUN_OUTPUT_DIR when the runner sets it). Before copying, it
+// refuses to run silently on a missing picture: a submission with no image
+// in it should fail here, loudly, instead of looking like an empty entry.
+import { existsSync } from 'node:fs';
+
+const picture = new URL('./entry.png', import.meta.url);
+if (!existsSync(picture)) {
+  console.error('entry.png is missing next to main.ts — refusing to submit an empty entry.');
+  process.exit(1);
+}
+
 // A working news-image-daily entry (Node 22, standard library only): its image is the entry.png beside this file, and
 // the program copies it to /output/entry.png. A starting point, not a winner: replace the image. The gate takes a
 // whole PNG or JPEG of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
@@ -10,6 +26,7 @@ import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
 copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+console.error('entry.png copied to ' + join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
 // either way; it names on stderr each limit entry.png is past, so a local run shows it before you submit.
